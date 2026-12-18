@@ -1,7 +1,13 @@
 import clickhouse_connect
 import pendulum
 from airflow.providers.postgres.hooks.postgres import PostgresHook
-from airflow.sdk import BaseHook, Variable, dag, task
+from airflow.sdk import Variable, dag, task
+
+try:
+    from airflow.sdk import BaseHook  # newer Airflow 3.x
+except ImportError:
+    from airflow.hooks.base import BaseHook  # older Airflow 3.x
+
 
 BATCH_SIZE = 5000
 COLUMNS = ["id", "customer", "amount", "status", "created_at"]
