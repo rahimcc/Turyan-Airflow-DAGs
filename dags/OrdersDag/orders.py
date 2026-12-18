@@ -79,7 +79,7 @@ def orders_medallion():
         last = wm("bronze_last_id")
         while True:
             rows = pg.get_records(
-                f"SELECT {', '.join(COLUMNS)} FROM public.orders "
+                f"SELECT {', '.join(COLUMNS)} FROM retail.orders "
                 "WHERE id > %s ORDER BY id LIMIT %s",
                 parameters=(last, BATCH_SIZE))
             if not rows:
