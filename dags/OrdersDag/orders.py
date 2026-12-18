@@ -75,7 +75,7 @@ def orders_medallion():
 
     @task
     def bronze(**context):
-        pg, ch = PostgresHook(postgres_conn_id="shop_pg"), ch_client()
+        pg, ch = PostgresHook(postgres_conn_id="postgres"), ch_client()
         last = wm("bronze_last_id")
         while True:
             rows = pg.get_records(
