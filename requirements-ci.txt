@@ -9,3 +9,5 @@ psycopg2-binary
 clickhouse-connect
 pyarrow
 apache-airflow-providers-ssh
+pendulum
+apache-airflow-providers-postgres
